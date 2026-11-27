@@ -26,3 +26,9 @@ fetch.github = "vectifyai/openkb"
 src.git = "https://github.com/chaserhkj/llama-swap"
 fetch.git = "https://github.com/chaserhkj/llama-swap"
 extract = ["go.mod", "go.sum", "ui/package-lock.json" ]
+
+[tscircuit]
+src.github_tag = "tscircuit/tscircuit"
+src.include_regex = "v[0-9\\.]*"
+fetch.github = "tscircuit/tscircuit"
+extract = ["package.json", "bun.lock"]

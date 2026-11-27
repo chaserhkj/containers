@@ -2,6 +2,10 @@
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    bun2nix = {
+      url = "github:nix-community/bun2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix2container.url = "github:nlewo/nix2container";
     devshell.url = "github:numtide/devshell";
     llm-agents.url = "github:numtide/llm-agents.nix";

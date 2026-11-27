@@ -28,6 +28,9 @@
         };
         llama-swap-ui = callPackage ./packages/llama-swap-ui.nix { };
         mozilla-cq = callPackage ./packages/mozilla-cq.nix { };
+        tscircuit = callPackage ./packages/tscircuit.nix {
+          bun2nix = inputs'.bun2nix.packages.default;
+        };
       };
     };
   transposition.extendedPkgs.adHoc = true;

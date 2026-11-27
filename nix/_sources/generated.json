@@ -135,5 +135,29 @@
             "type": "github"
         },
         "version": "v0.4.5"
+    },
+    "tscircuit": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "bun.lock": "sha256-QxrdyeziSdVWyMI6+4WO_jXcL8H3Vebnpf4M0chCX9g=/bun.lock",
+            "package.json": "sha256-QxrdyeziSdVWyMI6+4WO_jXcL8H3Vebnpf4M0chCX9g=/package.json"
+        },
+        "name": "tscircuit",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "tscircuit",
+            "repo": "tscircuit",
+            "rev": "v0.0.3300",
+            "sha256": "sha256-QxrdyeziSdVWyMI6+4WO/jXcL8H3Vebnpf4M0chCX9g=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v0.0.3300"
     }
 }

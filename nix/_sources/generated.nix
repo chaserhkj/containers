@@ -90,4 +90,19 @@
       sha256 = "sha256-vEYlcFe4vFVUpZIcVUbaZhmsSDDrNXFjKJpKb+/fqBQ=";
     };
   };
+  tscircuit = {
+    pname = "tscircuit";
+    version = "v0.0.3300";
+    src = fetchFromGitHub {
+      owner = "tscircuit";
+      repo = "tscircuit";
+      rev = "v0.0.3300";
+      fetchSubmodules = false;
+      sha256 = "sha256-QxrdyeziSdVWyMI6+4WO/jXcL8H3Vebnpf4M0chCX9g=";
+    };
+    extract = {
+      "package.json" = ./. + "/sha256-QxrdyeziSdVWyMI6+4WO_jXcL8H3Vebnpf4M0chCX9g=/package.json";
+      "bun.lock" = ./. + "/sha256-QxrdyeziSdVWyMI6+4WO_jXcL8H3Vebnpf4M0chCX9g=/bun.lock";
+    };
+  };
 }

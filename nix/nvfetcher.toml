@@ -3,6 +3,12 @@ src.github = "ROCm/container-toolkit"
 fetch.github = "ROCm/container-toolkit"
 extract = ["go.mod", "go.sum"]
 
+[amq]
+src.github = "avivsinai/agent-message-queue"
+src.include_regex = "v[0-9\\.]*"
+fetch.github = "avivsinai/agent-message-queue"
+extract = ["go.mod", "go.sum"]
+
 [graphrag]
 src.github = "microsoft/graphrag"
 fetch.github = "microsoft/graphrag"

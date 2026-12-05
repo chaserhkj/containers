@@ -21,6 +21,21 @@
       "go.sum" = ./. + "/sha256-+YqVm_u0PYvyoHUSwRapByvmIunZUfcPV5rYDFW7Ifs=/go.sum";
     };
   };
+  amq = {
+    pname = "amq";
+    version = "v0.219.0";
+    src = fetchFromGitHub {
+      owner = "avivsinai";
+      repo = "agent-message-queue";
+      rev = "v0.219.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-tIJZ3j04jxUtN9t+jwmPGjR9pbkTl/VzS+KrqKWGfdM=";
+    };
+    extract = {
+      "go.mod" = ./. + "/sha256-tIJZ3j04jxUtN9t+jwmPGjR9pbkTl_VzS+KrqKWGfdM=/go.mod";
+      "go.sum" = ./. + "/sha256-tIJZ3j04jxUtN9t+jwmPGjR9pbkTl_VzS+KrqKWGfdM=/go.sum";
+    };
+  };
   cq = {
     pname = "cq";
     version = "cli/v0.19.2";

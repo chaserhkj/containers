@@ -23,6 +23,30 @@
         },
         "version": "v1.3.0"
     },
+    "amq": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "go.mod": "sha256-tIJZ3j04jxUtN9t+jwmPGjR9pbkTl_VzS+KrqKWGfdM=/go.mod",
+            "go.sum": "sha256-tIJZ3j04jxUtN9t+jwmPGjR9pbkTl_VzS+KrqKWGfdM=/go.sum"
+        },
+        "name": "amq",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "avivsinai",
+            "repo": "agent-message-queue",
+            "rev": "v0.219.0",
+            "sha256": "sha256-tIJZ3j04jxUtN9t+jwmPGjR9pbkTl/VzS+KrqKWGfdM=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v0.219.0"
+    },
     "cq": {
         "cargoLock": null,
         "date": null,

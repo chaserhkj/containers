@@ -61,6 +61,7 @@
             graphrag
             llm-wiki-compiler
             mozilla-cq
+            amq
           ])
           ++ [
             git-ai.minimal

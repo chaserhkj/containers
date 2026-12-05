@@ -20,6 +20,7 @@
     {
       inherit extendedPkgs;
       packages = {
+        amq = callPackage ./packages/amq.nix { };
         graphrag = callPackage ./packages/graphrag.nix { };
         openkb = callPackage ./packages/openkb.nix { };
         llm-wiki-compiler = callPackage ./packages/llm-wiki-compiler.nix { };

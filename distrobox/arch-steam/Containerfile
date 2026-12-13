@@ -3,7 +3,7 @@ FROM distrobox-arch-common-gui
 
 RUN --mount=type=cache,target=/var/lib/pacman/sync,id=pacman-sync \
     --mount=type=cache,target=/var/cache/pacman/pkg,id=pacman-cache \
-    printf "\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n" >> /etc/pacman.conf && \
+    sed -i 's|^\[archlinuxcn\]$|[multilib]\nInclude = /etc/pacman.d/mirrorlist\n\n[archlinuxcn]|' /etc/pacman.conf && \
     pacman -Sy
 
 RUN --mount=type=cache,target=/var/lib/pacman/sync,id=pacman-sync \

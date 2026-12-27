@@ -3,6 +3,7 @@ vendor/
 .vscode/
 /build_args.conf
 .bwsand.profile.bash
+.bwsand.d/
 # nix builds
 result*
 # For building with argo workflows

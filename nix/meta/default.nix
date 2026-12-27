@@ -35,7 +35,9 @@
       [[ -f flake.nix ]] || { echo "must be called from flake root" >&2; exit 1; }
 
       cd nix
-      ${pkgs.nvfetcher}/bin/nvfetcher
+      # `--keep-old` keeps the extracted sources nvfetcher did not re-fetch; a
+      # plain run deletes them and the lock files derived from them.
+      ${pkgs.nvfetcher}/bin/nvfetcher --keep-old
       for src in _sources/sha256-*; do
         gen_lock_files $src
       done

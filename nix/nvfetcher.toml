@@ -16,7 +16,7 @@ fetch.github = "microsoft/graphrag"
 [llm-wiki-compiler]
 src.github = "atomicstrata/llm-wiki-compiler"
 fetch.github = "atomicstrata/llm-wiki-compiler"
-extract = ["package-lock.json"]
+extract = ["bun.lock"]
 
 [cq]
 src.github = "mozilla-ai/cq"

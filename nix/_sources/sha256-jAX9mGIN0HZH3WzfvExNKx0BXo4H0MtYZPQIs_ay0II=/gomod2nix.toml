@@ -1,0 +1,46 @@
+schema = 3
+
+[mod]
+  [mod.'github.com/cpuguy83/go-md2man/v2']
+    version = 'v2.0.7'
+    hash = 'sha256-DKqGvdidl6J4lPhIk3okhU4k6MvtSr+hJ9huU/JTai0='
+
+  [mod.'github.com/gofrs/flock']
+    version = 'v0.13.1'
+    hash = 'sha256-L3VZkZJzCeySVGXi0r5GWVRRUN/5Qz2EsZ4Bh6peVag='
+
+  [mod.'github.com/opencontainers/runtime-spec']
+    version = 'v1.3.0'
+    hash = 'sha256-B2QF7FlUYZDL9eNA0+JD7WasnBryMXNIDbdSGS4MMG4='
+
+  [mod.'github.com/russross/blackfriday/v2']
+    version = 'v2.1.0'
+    hash = 'sha256-R+84l1si8az5yDqd5CYcFrTyNZ1eSYlpXKq6nFt4OTQ='
+
+  [mod.'github.com/stretchr/objx']
+    version = 'v0.5.3'
+    hash = 'sha256-4s8d7MdRKq4r7QjkIFCdwjKehc6Hi5mS4xuZ2v2QYR8='
+
+  [mod.'github.com/stretchr/testify']
+    version = 'v1.12.1'
+    hash = 'sha256-9MTDdVjZMh1MJ5EH3HmAFrm24YqZayeMBgKwtaURZCc='
+
+  [mod.'github.com/urfave/cli/v2']
+    version = 'v2.27.7'
+    hash = 'sha256-N/vepKHJbUuu1830F8u8VmLS3DohSupSMgKhDXtQ5ek='
+
+  [mod.'github.com/xrash/smetrics']
+    version = 'v0.0.0-20250705151800-55b8f293f342'
+    hash = 'sha256-fRL08pg49sJTxTDsJcYRXHmNO4tz2AuXfA5W+ZHW+Gc='
+
+  [mod.'go.yaml.in/yaml/v3']
+    version = 'v3.0.5'
+    hash = 'sha256-ygho+GU5kE7vPMx+dZYyNfCaeMjNxj66XmrcVf3afFE='
+
+  [mod.'golang.org/x/sys']
+    version = 'v0.48.0'
+    hash = 'sha256-u+LwI76YIeg1asQKZItD2mnL4Yvx8veLhBuL8wv60Ls='
+
+  [mod.'tags.cncf.io/container-device-interface/specs-go']
+    version = 'v1.1.1'
+    hash = 'sha256-AYHwPyROk9+VJYZTAAI9i2GfI680lDju4Jl7FnH+okM='

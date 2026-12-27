@@ -23,7 +23,9 @@
         amq = callPackage ./packages/amq.nix { };
         graphrag = callPackage ./packages/graphrag.nix { };
         openkb = callPackage ./packages/openkb.nix { };
-        llm-wiki-compiler = callPackage ./packages/llm-wiki-compiler.nix { };
+        llm-wiki-compiler = callPackage ./packages/llm-wiki-compiler.nix {
+          bun2nix = inputs'.bun2nix.packages.default;
+        };
         llama-swap = callPackage ./packages/llama-swap.nix {
           inherit (config.packages) llama-swap-ui;
         };

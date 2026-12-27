@@ -8,47 +8,47 @@
 {
   amd-ctk = {
     pname = "amd-ctk";
-    version = "v1.3.0";
+    version = "v1.4.0";
     src = fetchFromGitHub {
       owner = "ROCm";
       repo = "container-toolkit";
-      rev = "v1.3.0";
+      rev = "v1.4.0";
       fetchSubmodules = false;
-      sha256 = "sha256-+YqVm/u0PYvyoHUSwRapByvmIunZUfcPV5rYDFW7Ifs=";
+      sha256 = "sha256-jAX9mGIN0HZH3WzfvExNKx0BXo4H0MtYZPQIs/ay0II=";
     };
     extract = {
-      "go.mod" = ./. + "/sha256-+YqVm_u0PYvyoHUSwRapByvmIunZUfcPV5rYDFW7Ifs=/go.mod";
-      "go.sum" = ./. + "/sha256-+YqVm_u0PYvyoHUSwRapByvmIunZUfcPV5rYDFW7Ifs=/go.sum";
+      "go.mod" = ./. + "/sha256-jAX9mGIN0HZH3WzfvExNKx0BXo4H0MtYZPQIs_ay0II=/go.mod";
+      "go.sum" = ./. + "/sha256-jAX9mGIN0HZH3WzfvExNKx0BXo4H0MtYZPQIs_ay0II=/go.sum";
     };
   };
   amq = {
     pname = "amq";
-    version = "v0.219.0";
+    version = "v0.302.0";
     src = fetchFromGitHub {
       owner = "avivsinai";
       repo = "agent-message-queue";
-      rev = "v0.219.0";
+      rev = "v0.302.0";
       fetchSubmodules = false;
-      sha256 = "sha256-tIJZ3j04jxUtN9t+jwmPGjR9pbkTl/VzS+KrqKWGfdM=";
+      sha256 = "sha256-MuUQjMiRxJ34B8AMyGKZtOUDx5IzIvXYMYKW+/PuNbk=";
     };
     extract = {
-      "go.mod" = ./. + "/sha256-tIJZ3j04jxUtN9t+jwmPGjR9pbkTl_VzS+KrqKWGfdM=/go.mod";
-      "go.sum" = ./. + "/sha256-tIJZ3j04jxUtN9t+jwmPGjR9pbkTl_VzS+KrqKWGfdM=/go.sum";
+      "go.mod" = ./. + "/sha256-MuUQjMiRxJ34B8AMyGKZtOUDx5IzIvXYMYKW+_PuNbk=/go.mod";
+      "go.sum" = ./. + "/sha256-MuUQjMiRxJ34B8AMyGKZtOUDx5IzIvXYMYKW+_PuNbk=/go.sum";
     };
   };
   cq = {
     pname = "cq";
-    version = "cli/v0.19.2";
+    version = "cli/v0.21.0";
     src = fetchFromGitHub {
       owner = "mozilla-ai";
       repo = "cq";
-      rev = "cli/v0.19.2";
+      rev = "cli/v0.21.0";
       fetchSubmodules = false;
-      sha256 = "sha256-g3ONnmI5KWZSBP8gsGjqDJ5hXqDD3siJXmqrUzNKRJw=";
+      sha256 = "sha256-mZDj9sDCOI2tVEfCL2+okSnYB6CySEAfEp4lCfHW0YI=";
     };
     extract = {
-      "cli/go.sum" = ./. + "/sha256-g3ONnmI5KWZSBP8gsGjqDJ5hXqDD3siJXmqrUzNKRJw=/cli/go.sum";
-      "cli/go.mod" = ./. + "/sha256-g3ONnmI5KWZSBP8gsGjqDJ5hXqDD3siJXmqrUzNKRJw=/cli/go.mod";
+      "cli/go.sum" = ./. + "/sha256-mZDj9sDCOI2tVEfCL2+okSnYB6CySEAfEp4lCfHW0YI=/cli/go.sum";
+      "cli/go.mod" = ./. + "/sha256-mZDj9sDCOI2tVEfCL2+okSnYB6CySEAfEp4lCfHW0YI=/cli/go.mod";
     };
   };
   graphrag = {
@@ -82,16 +82,16 @@
   };
   llm-wiki-compiler = {
     pname = "llm-wiki-compiler";
-    version = "v1.5.0";
+    version = "v1.7.0";
     src = fetchFromGitHub {
       owner = "atomicstrata";
       repo = "llm-wiki-compiler";
-      rev = "v1.5.0";
+      rev = "v1.7.0";
       fetchSubmodules = false;
-      sha256 = "sha256-GBeUXItsHrloL+Ke57T1mfvkmC/OqoE7knSU45vu6Qk=";
+      sha256 = "sha256-eqOze52OJG+TiyXL4tropaw6w5IQ+vHgX6Htl8aZxvo=";
     };
     extract = {
-      "package-lock.json" = ./. + "/sha256-GBeUXItsHrloL+Ke57T1mfvkmC_OqoE7knSU45vu6Qk=/package-lock.json";
+      "bun.lock" = ./. + "/sha256-eqOze52OJG+TiyXL4tropaw6w5IQ+vHgX6Htl8aZxvo=/bun.lock";
     };
   };
   openkb = {
@@ -141,17 +141,17 @@
   };
   tscircuit = {
     pname = "tscircuit";
-    version = "v0.0.3300";
+    version = "v0.0.3391";
     src = fetchFromGitHub {
       owner = "tscircuit";
       repo = "tscircuit";
-      rev = "v0.0.3300";
+      rev = "v0.0.3391";
       fetchSubmodules = false;
-      sha256 = "sha256-QxrdyeziSdVWyMI6+4WO/jXcL8H3Vebnpf4M0chCX9g=";
+      sha256 = "sha256-wP0FucpVfATTyS5xnsaTQmP5P5nRl5/7A0UC0jhF9/c=";
     };
     extract = {
-      "package.json" = ./. + "/sha256-QxrdyeziSdVWyMI6+4WO_jXcL8H3Vebnpf4M0chCX9g=/package.json";
-      "bun.lock" = ./. + "/sha256-QxrdyeziSdVWyMI6+4WO_jXcL8H3Vebnpf4M0chCX9g=/bun.lock";
+      "package.json" = ./. + "/sha256-wP0FucpVfATTyS5xnsaTQmP5P5nRl5_7A0UC0jhF9_c=/package.json";
+      "bun.lock" = ./. + "/sha256-wP0FucpVfATTyS5xnsaTQmP5P5nRl5_7A0UC0jhF9_c=/bun.lock";
     };
   };
   vm-runtime-aarch64-linux = {

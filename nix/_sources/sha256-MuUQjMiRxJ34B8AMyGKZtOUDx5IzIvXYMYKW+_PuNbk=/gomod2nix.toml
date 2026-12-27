@@ -22,8 +22,8 @@ schema = 3
     hash = 'sha256-XXUeHLH1naVueEvvQavCclNQf+3K9iw1fKI8MEPriyc='
 
   [mod.'github.com/coder/websocket']
-    version = 'v1.8.15'
-    hash = 'sha256-6QnIQMMUSzrDXaUfO+9cl4uDh0SHizFUf4GpHmJedtk='
+    version = 'v1.8.16'
+    hash = 'sha256-QNdHVL+btSHHfr958+h4QpId8n/hO+BYplL0oMzFaM0='
 
   [mod.'github.com/creack/pty']
     version = 'v1.1.24'
@@ -98,21 +98,21 @@ schema = 3
     hash = 'sha256-S0uTDDGD8qr415Ut7QinyXljCp0TkL4zOIrlJ+9OMl8='
 
   [mod.'golang.org/x/crypto']
-    version = 'v0.59.0'
-    hash = 'sha256-fV67qsYNvsuqUtB92wKlWxrmcKOcZBehfEtAX0k3JTQ='
+    version = 'v0.62.0'
+    hash = 'sha256-77NeNrSgUghzKlElXEpgjG0x0kmFu3jKMzvAUWUJOeo='
 
   [mod.'golang.org/x/exp']
     version = 'v0.0.0-20250305212735-054e65f0b394'
     hash = 'sha256-Vgt/CNx/xJYxiKKu0PI7ZSiL/SOfXI4di3Mcyge3aw4='
 
   [mod.'golang.org/x/sys']
-    version = 'v0.50.0'
-    hash = 'sha256-3T1I5T5pgbQBxRhN9Q2Ajvsy1kJW9WM/uddR9cOUVNA='
+    version = 'v0.51.0'
+    hash = 'sha256-VwpekRCcFYNHyIV2SEU1sy4ws1DkDI19wj2zzkee6Sc='
 
   [mod.'golang.org/x/term']
-    version = 'v0.48.0'
-    hash = 'sha256-iTwcS7DeeZIc9MEPaTY4SgM0e5OVBim7xW7umCcxdkc='
+    version = 'v0.49.0'
+    hash = 'sha256-sLscY2+h/ovYG5AyZ3XvIsCSIOEfpn4xAf3tOF+V0dc='
 
   [mod.'golang.org/x/text']
-    version = 'v0.44.0'
-    hash = 'sha256-dTeEJZSwSLJ5jumnR+JjT4gSpXW6E22IxT0aCrcf2vQ='
+    version = 'v0.45.0'
+    hash = 'sha256-1HiaqQf9eLU4JZdFzwtRaMQXLYOp4aDmBu6r14ZUSZ4='

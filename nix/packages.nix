@@ -28,6 +28,10 @@
           inherit (config.packages) llama-swap-ui;
         };
         llama-swap-ui = callPackage ./packages/llama-swap-ui.nix { };
+        openshell = callPackage ./packages/openshell.nix { };
+        openshell-desktop = callPackage ./packages/openshell-desktop.nix {
+          inherit (config.packages) openshell;
+        };
         mozilla-cq = callPackage ./packages/mozilla-cq.nix { };
         tscircuit = callPackage ./packages/tscircuit.nix {
           bun2nix = inputs'.bun2nix.packages.default;

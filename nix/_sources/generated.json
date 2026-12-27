@@ -160,6 +160,62 @@
         },
         "version": "v0.4.5"
     },
+    "openshell": {
+        "cargoLock": {
+            "Cargo.lock": [
+                "sha256-Mf6o1+CO8SYds9qbnKnBZnxjeboafWOPUO9iRu+G5qE=/Cargo.lock",
+                {
+                    "cedar-policy-4.13.0": "sha256-1kRJF5WwdVk/rR2949K3VeR2uRScKz3MdHt+B3ukuRw="
+                }
+            ]
+        },
+        "date": null,
+        "extract": null,
+        "name": "openshell",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ai-openshell",
+            "repo": "openshell",
+            "rev": "v0.1.15-pre.4",
+            "sha256": "sha256-Mf6o1+CO8SYds9qbnKnBZnxjeboafWOPUO9iRu+G5qE=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v0.1.15-pre.4"
+    },
+    "openshell-desktop": {
+        "cargoLock": {
+            "Cargo.lock": [
+                "sha256-HV_DrEGfOa3ZANQk8X6cA+kBO54A61YQKOIVYGqBun0=/Cargo.lock",
+                {
+                    "openshell-binary-identity-0.0.0": "sha256-kwmQeJHv150E/76QtWLwtKVSV8snm3VJNqIDpIqxxOE="
+                }
+            ]
+        },
+        "date": null,
+        "extract": null,
+        "name": "openshell-desktop",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ai-openshell",
+            "repo": "desktop",
+            "rev": "v0.1.14-pre.2",
+            "sha256": "sha256-HV/DrEGfOa3ZANQk8X6cA+kBO54A61YQKOIVYGqBun0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v0.1.14-pre.2"
+    },
     "tscircuit": {
         "cargoLock": null,
         "date": null,
@@ -183,5 +239,35 @@
             "type": "github"
         },
         "version": "v0.0.3300"
+    },
+    "vm-runtime-aarch64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "vm-runtime-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Yk5Rxn6JWxMu82Vkyx3eSAxh5/mnfUwcNDNeDIQJz4c=",
+            "type": "url",
+            "url": "https://github.com/ai-openshell/openshell/releases/download/vm-runtime/vm-runtime-linux-aarch64.tar.zst"
+        },
+        "version": "vm-runtime"
+    },
+    "vm-runtime-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "vm-runtime-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-mZwSUhs9IZ0pPLxzVs4AbRLdYWkUlHwP4lmfsbeiUGw=",
+            "type": "url",
+            "url": "https://github.com/ai-openshell/openshell/releases/download/vm-runtime/vm-runtime-linux-x86_64.tar.zst"
+        },
+        "version": "vm-runtime"
     }
 }

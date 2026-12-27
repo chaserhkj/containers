@@ -105,6 +105,40 @@
       sha256 = "sha256-vEYlcFe4vFVUpZIcVUbaZhmsSDDrNXFjKJpKb+/fqBQ=";
     };
   };
+  openshell = {
+    pname = "openshell";
+    version = "v0.1.15-pre.4";
+    src = fetchFromGitHub {
+      owner = "ai-openshell";
+      repo = "openshell";
+      rev = "v0.1.15-pre.4";
+      fetchSubmodules = false;
+      sha256 = "sha256-Mf6o1+CO8SYds9qbnKnBZnxjeboafWOPUO9iRu+G5qE=";
+    };
+    cargoLock."Cargo.lock" = {
+      lockFile = ./. + "/sha256-Mf6o1+CO8SYds9qbnKnBZnxjeboafWOPUO9iRu+G5qE=/Cargo.lock";
+      outputHashes = {
+        "cedar-policy-4.13.0" = "sha256-1kRJF5WwdVk/rR2949K3VeR2uRScKz3MdHt+B3ukuRw=";
+      };
+    };
+  };
+  openshell-desktop = {
+    pname = "openshell-desktop";
+    version = "v0.1.14-pre.2";
+    src = fetchFromGitHub {
+      owner = "ai-openshell";
+      repo = "desktop";
+      rev = "v0.1.14-pre.2";
+      fetchSubmodules = false;
+      sha256 = "sha256-HV/DrEGfOa3ZANQk8X6cA+kBO54A61YQKOIVYGqBun0=";
+    };
+    cargoLock."Cargo.lock" = {
+      lockFile = ./. + "/sha256-HV_DrEGfOa3ZANQk8X6cA+kBO54A61YQKOIVYGqBun0=/Cargo.lock";
+      outputHashes = {
+        "openshell-binary-identity-0.0.0" = "sha256-kwmQeJHv150E/76QtWLwtKVSV8snm3VJNqIDpIqxxOE=";
+      };
+    };
+  };
   tscircuit = {
     pname = "tscircuit";
     version = "v0.0.3300";
@@ -118,6 +152,22 @@
     extract = {
       "package.json" = ./. + "/sha256-QxrdyeziSdVWyMI6+4WO_jXcL8H3Vebnpf4M0chCX9g=/package.json";
       "bun.lock" = ./. + "/sha256-QxrdyeziSdVWyMI6+4WO_jXcL8H3Vebnpf4M0chCX9g=/bun.lock";
+    };
+  };
+  vm-runtime-aarch64-linux = {
+    pname = "vm-runtime-aarch64-linux";
+    version = "vm-runtime";
+    src = fetchurl {
+      url = "https://github.com/ai-openshell/openshell/releases/download/vm-runtime/vm-runtime-linux-aarch64.tar.zst";
+      sha256 = "sha256-Yk5Rxn6JWxMu82Vkyx3eSAxh5/mnfUwcNDNeDIQJz4c=";
+    };
+  };
+  vm-runtime-x86_64-linux = {
+    pname = "vm-runtime-x86_64-linux";
+    version = "vm-runtime";
+    src = fetchurl {
+      url = "https://github.com/ai-openshell/openshell/releases/download/vm-runtime/vm-runtime-linux-x86_64.tar.zst";
+      sha256 = "sha256-mZwSUhs9IZ0pPLxzVs4AbRLdYWkUlHwP4lmfsbeiUGw=";
     };
   };
 }

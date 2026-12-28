@@ -1,4 +1,15 @@
 FROM docker.io/library/ubuntu:24.04 as base
+
+# XRT is not in the noble archive; the AMD team PPA backports the Debian and
+# Ubuntu packages. Gufo needs it to build and load its NPU module.
+RUN --mount=type=cache,target=/var/cache/apt,id=apt \
+    apt-get update && apt-get install -y ca-certificates curl gnupg && \
+    mkdir -p /etc/apt/keyrings && \
+    curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xF83FE7BE8F1A44E83CDA3625D47169167A18444E" \
+    | gpg --dearmor -o /etc/apt/keyrings/amd-team-xrt.gpg && \
+    echo "deb [signed-by=/etc/apt/keyrings/amd-team-xrt.gpg] https://ppa.launchpadcontent.net/amd-team/xrt/ubuntu noble main" \
+    > /etc/apt/sources.list.d/amd-team-xrt.list
+
 FROM docker.io/archlinux/archlinux as extractor
 RUN --mount=type=cache,target=/var/lib/pacman/sync,id=pacman-sync \
     --mount=type=cache,target=/var/cache/pacman/pkg,id=pacman-cache \
@@ -27,7 +38,15 @@ FROM base as builder
 
 RUN --mount=type=cache,target=/var/cache/apt,id=apt \
   apt-get update && apt-get install -y git build-essential cmake ninja-build pkg-config \
-  libicu-dev libcurl4-openssl-dev libssl-dev libpng-dev libjpeg-dev libwebp-dev ffmpeg
+  libicu-dev libcurl4-openssl-dev libssl-dev libpng-dev libjpeg-dev libwebp-dev ffmpeg \
+  libopus-dev libavformat-dev libavcodec-dev libavutil-dev libswscale-dev \
+  uuid-dev libxrt-dev python3
+
+# rust-toolchain.toml pins the toolchain Gufo builds with.
+ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo
+ENV PATH=${PATH}:/usr/local/cargo/bin
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+    | sh -s -- -y --profile default --default-toolchain 1.100.1
 
 # Use forked version of sd.cpp
 RUN git config --global url."https://github.com/".insteadOf "git@github.com:" && \
@@ -58,8 +77,11 @@ FROM base
 COPY --from=extractor /rocm /rocm
 COPY --from=builder /gufo.runtime /gufo
 
+# The executable sits in /gufo, so gufo looks for the NPU module in /lib/gufo.
+COPY --from=builder /gufo/build/release/src/platform/npu/libgufo_npu_xrt.so /lib/gufo/libgufo_npu_xrt.so
+
 RUN --mount=type=cache,target=/var/cache/apt,id=apt \
-    apt-get update && apt-get install -y ffmpeg
+    apt-get update && apt-get install -y ffmpeg libxrt2 libxrt-npu2
 
 ENV PATH=${PATH}:/rocm/bin
 ENV LD_LIBRARY_PATH=/gufo:/rocm/lib:/rocm/lib64:/rocm/llvm/lib

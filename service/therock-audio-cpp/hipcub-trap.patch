@@ -1,0 +1,58 @@
+Subject: Guard the vendored ggml hipCUB include against the __trap macro
+
+The vendored ggml CUDA->HIP shim (external/ggml/src/ggml-cuda/vendors/hip.h)
+defines:
+
+    #define __trap() do { abort(); __builtin_unreachable(); } while(0)
+
+Newer ROCm libhipcxx headers (<hipcub/hipcub.hpp> -> hipccl/... ->
+libhipcxx/__amd/amd_utils.h) declare a matching function:
+
+    namespace __libhipcxx { __host__ __device__ inline void __trap() { ... } }
+
+Because argsort.cu includes "argsort.cuh" (-> common.cuh -> vendors/hip.h)
+before <hipcub/hipcub.hpp>, the macro expands inside that declaration and the
+HIP build fails with:
+
+    .../amd_utils.h:82:35: error: expected unqualified-id
+    .../amd_utils.h:82:35: error: while loop outside of a function
+    .../cuda/std/__exception/terminate.h:69:64: error: expected unqualified-id
+
+The same conflict is known upstream:
+- ggml-org/llama.cpp PR #26388 (comment by @matt23654):
+  https://github.com/ggml-org/llama.cpp/pull/26388#issuecomment-5166286783
+- ggml-org/llama.cpp PR #26592 (closed unmerged):
+  https://github.com/ggml-org/llama.cpp/pull/26592
+
+Upstream llama.cpp avoided it by dropping the hipCUB path from argsort.cu
+instead of patching the macro; ggml's vendors/hip.h still has the macro.
+The conflict became relevant to audio.cpp when PR #1076 added
+<hipcub/hipcub.hpp> to the HIP argsort path and PR #1186 made the build
+find hipcub/rocprim:
+- https://github.com/0xShug0/audio.cpp/pull/1076
+- https://github.com/0xShug0/audio.cpp/pull/1186
+
+ROCm changed amd_utils.h in libhipcxx commit 1e5e1d2d (moved the helper to
+::__libhipcxx and renamed the path from hipccl/amd/ to
+hipccl/libhipcxx/__amd/), which is when the build started failing:
+- https://github.com/ROCm/libhipcxx/commit/1e5e1d2d
+
+The fix pushes the macro, undefines it around the hipcub include, and
+restores it afterwards, matching the workaround suggested in the llama.cpp PR
+discussion.
+
+diff --git a/external/ggml/src/ggml-cuda/argsort.cu b/external/ggml/src/ggml-cuda/argsort.cu
+index 050c02f..660456d 100644
+--- a/external/ggml/src/ggml-cuda/argsort.cu
++++ b/external/ggml/src/ggml-cuda/argsort.cu
+@@ -1,7 +1,10 @@
+ #include "argsort.cuh"
+ 
+ #ifdef GGML_USE_HIP
++#    pragma push_macro("__trap")
++#    undef __trap
+ #    include <hipcub/hipcub.hpp>
++#    pragma pop_macro("__trap")
+ #endif
+ 
+ #ifdef GGML_CUDA_USE_CUB

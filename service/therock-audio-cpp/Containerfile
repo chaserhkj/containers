@@ -46,6 +46,8 @@ RUN git config --global url."https://github.com/".insteadOf "git@github.com:" &&
 
 WORKDIR /audio.cpp
 
+RUN --mount=target=/mnt patch -p1 --binary </mnt/hipcub-trap.patch
+
 ENV GPU_ARCH=${GPU_ARCH}
 
 RUN --mount=type=bind,from=extractor,source=/rocm,target=/rocm bash -ex <<'EOF'

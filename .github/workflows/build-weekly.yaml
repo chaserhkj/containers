@@ -204,3 +204,5 @@ jobs:
           tags: |
             ghcr.io/chaserhkj/containers/therock-gufo
             ghcr.io/chaserhkj/containers/therock-gufo:${{ needs.timestamp.outputs.timestamp }}
+          secrets: |
+            github_token=${{ secrets.GITHUB_TOKEN }}

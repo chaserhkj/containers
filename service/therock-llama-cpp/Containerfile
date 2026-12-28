@@ -8,7 +8,7 @@ RUN --mount=type=cache,target=/var/lib/pacman/sync,id=pacman-sync \
 
 ENV GPU_ARCH=${GPU_ARCH}
 
-RUN bash -ex <<'EOF'
+RUN --mount=type=secret,id=github_token bash -ex <<'EOF'
 if [[ "${GPU_ARCH}" == gfx103? ]]; then
     variant="gfx103X"
 elif [[ "${GPU_ARCH}" == gfx110? ]]; then
@@ -16,7 +16,16 @@ elif [[ "${GPU_ARCH}" == gfx110? ]]; then
 else
     variant="${GPU_ARCH}"
 fi
-build=$(curl https://api.github.com/repos/lemonade-sdk/llamacpp-rocm/releases/latest -s | jq .name -r)
+set +x
+token=
+if [[ -s /run/secrets/github_token ]]; then
+    token=$(</run/secrets/github_token)
+fi
+auth=()
+if [[ -n "$token" ]]; then
+    auth=(-H "Authorization: Bearer $token")
+fi
+build=$(curl --fail-with-body -sS "${auth[@]}" https://api.github.com/repos/lemonade-sdk/llamacpp-rocm/releases/latest | jq -er .name)
 wget -nv -O /release.zip https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/${build}/llama-${build}-ubuntu-rocm-${variant}-x64.zip
 mkdir -p /target
 cd /target

@@ -49,6 +49,8 @@ jobs:
           file: Containerfile
           build-args: |
             GPU_ARCH=${{ inputs.gpu_arch }}
+          secrets: |
+            github_token=${{ secrets.GITHUB_TOKEN }}
 
   build-sd-cpp:
     name: Build the sd.cpp image for ${{ inputs.gpu_arch }} devices
@@ -77,6 +79,8 @@ jobs:
           file: Containerfile
           build-args: |
             GPU_ARCH=${{ inputs.gpu_arch }}
+          secrets: |
+            github_token=${{ secrets.GITHUB_TOKEN }}
 
   build-audio-cpp:
     name: Build the audio.cpp image for ${{ inputs.gpu_arch }} devices
@@ -105,6 +109,8 @@ jobs:
           file: Containerfile
           build-args: |
             GPU_ARCH=${{ inputs.gpu_arch }}
+          secrets: |
+            github_token=${{ secrets.GITHUB_TOKEN }}
 
   build-ggml-engines:
     name: Build the ggml engines image for ${{ inputs.gpu_arch }} devices

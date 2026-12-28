@@ -9,10 +9,20 @@ RUN --mount=type=cache,target=/var/lib/pacman/sync,id=pacman-sync \
 
 ENV GPU_ARCH=${GPU_ARCH}
 
-RUN bash -ex <<'EOF'
+RUN --mount=type=secret,id=github_token bash -ex <<'EOF'
 # Attempts to build sd.cpp using the same therock ROCm version from therock-llama-cpp prebuilt binaries
 # Such that two images could be merged easily
-rocm_ver=$(curl https://api.github.com/repos/lemonade-sdk/llamacpp-rocm/releases/latest -s | jq .body -r | grep '\*\*ROCm Version\*\*' | sed -E 's/.*: (.*)/\1/')
+set +x
+token=
+if [[ -s /run/secrets/github_token ]]; then
+    token=$(</run/secrets/github_token)
+fi
+auth=()
+if [[ -n "$token" ]]; then
+    auth=(-H "Authorization: Bearer $token")
+fi
+rocm_ver=$(curl --fail-with-body -sS "${auth[@]}" https://api.github.com/repos/lemonade-sdk/llamacpp-rocm/releases/latest | jq -er .body | grep '\*\*ROCm Version\*\*' | sed -E 's/.*: (.*)/\1/')
+[[ -n "$rocm_ver" ]] || { echo "Failed to resolve latest llamacpp-rocm ROCm version" >&2; exit 1; }
 if [[ "${GPU_ARCH}" == gfx103? ]]; then
     gpu_arch_str="gfx103X-all"
 elif [[ "${GPU_ARCH}" == gfx110? ]]; then

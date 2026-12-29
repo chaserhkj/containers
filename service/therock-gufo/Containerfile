@@ -10,6 +10,46 @@ RUN --mount=type=cache,target=/var/cache/apt,id=apt \
     echo "deb [signed-by=/etc/apt/keyrings/amd-team-xrt.gpg] https://ppa.launchpadcontent.net/amd-team/xrt/ubuntu noble main" \
     > /etc/apt/sources.list.d/amd-team-xrt.list
 
+# The NPU designs are copied from the gufo-runtime image, whose labels name the
+# Gufo revision it was built from. Look that revision up first so the build
+# below checks out exactly the source the designs come from.
+FROM docker.io/archlinux/archlinux as gufo-revision
+RUN pacman -Sy curl jq --needed --noconfirm
+RUN bash -ex <<'EOF'
+set -o pipefail
+token=$(curl -fsSL 'https://ghcr.io/token?scope=repository:gufo-org/toolboxes/gufo-runtime:pull' | jq -er .token)
+manifest=$(curl -fsSL -H "Authorization: Bearer $token" \
+    -H 'Accept: application/vnd.docker.distribution.manifest.v2+json' \
+    https://ghcr.io/v2/gufo-org/toolboxes/gufo-runtime/manifests/latest)
+config=$(curl -fsSL -H "Authorization: Bearer $token" \
+    "https://ghcr.io/v2/gufo-org/toolboxes/gufo-runtime/blobs/$(echo "$manifest" | jq -er .config.digest)")
+rev=$(echo "$config" | jq -er '.config.Labels["org.gufo.engine.revision"]')
+[[ $rev =~ ^[0-9a-f]{40}$ ]] || { echo "invalid gufo revision '$rev'" >&2; exit 1; }
+echo "$rev" > /tmp/gufo-revision
+EOF
+
+# The NPU designs (xclbin programs and dispatch libraries) are built by gufo's
+# Nix package, not by our build. Copy them out of the gufo-runtime image's Nix
+# store into /tmp/npu and strip the /nix/store RUNPATH from the dispatch
+# libraries so they resolve libstdc++/libc from the final image.
+FROM ghcr.io/gufo-org/toolboxes/gufo-runtime:latest as npu-designs
+RUN bash -ex <<'EOF'
+set -o pipefail
+src=$(find /nix/store -maxdepth 5 -type f \
+    -path '*-gufo-*/share/gufo/npu/npu-artifacts.txt' -printf '%h\n' | head -n 1)
+[[ -n $src ]] || { echo "NPU designs not found in gufo-runtime" >&2; exit 1; }
+mkdir -p /tmp/npu
+cp -rL "$src/." /tmp/npu/
+chmod -R u+w /tmp/npu
+patchelf=$(find /nix/store -maxdepth 4 -type f -path '*-patchelf-*/bin/patchelf' | head -n 1)
+[[ -x $patchelf ]] || { echo "patchelf not found in gufo-runtime" >&2; exit 1; }
+shopt -s nullglob
+for so in /tmp/npu/*/*.so; do
+    "$patchelf" --remove-rpath "$so"
+done
+[[ -n $(echo /tmp/npu/*/*.so) ]] || { echo "no dispatch libraries extracted" >&2; exit 1; }
+EOF
+
 FROM docker.io/archlinux/archlinux as extractor
 RUN --mount=type=cache,target=/var/lib/pacman/sync,id=pacman-sync \
     --mount=type=cache,target=/var/cache/pacman/pkg,id=pacman-cache \
@@ -48,9 +88,13 @@ ENV PATH=${PATH}:/usr/local/cargo/bin
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
     | sh -s -- -y --profile default --default-toolchain 1.100.1
 
-# Use forked version of sd.cpp
-RUN git config --global url."https://github.com/".insteadOf "git@github.com:" && \
-    git clone --recursive https://github.com/gufo-org/gufo /gufo
+# Check out the revision gufo-runtime was built from: the NPU designs below are
+# that revision's compiled kernels, so the source must match.
+RUN --mount=type=bind,from=gufo-revision,source=/tmp/gufo-revision,target=/tmp/gufo-revision \
+    git config --global url."https://github.com/".insteadOf "git@github.com:" && \
+    git clone --recursive https://github.com/gufo-org/gufo /gufo && \
+    git -C /gufo checkout --detach "$(cat /tmp/gufo-revision)" && \
+    git -C /gufo submodule update --init --recursive
 
 WORKDIR /gufo
 
@@ -79,6 +123,11 @@ COPY --from=builder /gufo.runtime /gufo
 
 # The executable sits in /gufo, so gufo looks for the NPU module in /lib/gufo.
 COPY --from=builder /gufo/build/release/src/platform/npu/libgufo_npu_xrt.so /lib/gufo/libgufo_npu_xrt.so
+
+# NPU designs, from the gufo-runtime image's Nix store. /gufo/npu is the second
+# path FindDesign checks, <exe>/npu, so the existing /gufo copy carries it to
+# merged images too.
+COPY --from=npu-designs /tmp/npu /gufo/npu
 
 RUN --mount=type=cache,target=/var/cache/apt,id=apt \
     apt-get update && apt-get install -y ffmpeg libxrt2 libxrt-npu2

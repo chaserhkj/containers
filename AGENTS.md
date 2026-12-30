@@ -177,7 +177,7 @@ Its network context is isolated from this sandbox as well, so no port a containe
 
 ```bash
 socat TCP-LISTEN:<local-port>,reuseaddr,fork,bind=127.0.0.1 \
-  SYSTEM:'podman run --rm -i --network=host docker.io/alpine/socat STDIO TCP:127.0.0.1:<target-port>'
+  "SYSTEM:'podman run --rm -i --network=host docker.io/alpine/socat STDIO TCP:127.0.0.1:<target-port>'"
 ```
 
 The local listener then accepts each connection on `127.0.0.1:<local-port>` in this sandbox and relays it through a `--network=host` socat container on the service to `127.0.0.1:<target-port>`.

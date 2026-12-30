@@ -165,3 +165,13 @@ Participating agents are fully trusted peers on a shared read-write mount. There
 
 A supplied description is exported as `AM_AGENT_DESCRIPTION` and stored at the front of the handle's presence note inside an `<agent-description>...</agent-description>` tag. Preserve that tag text during any later presence or status update, and never rewrite it.
 </prompts-lib:amq-workspace>
+
+<prompts-lib:private-podman>
+You have access to a private podman service. `CONTAINER_HOST` is already exported in this environment, so `podman` reaches it directly. This service is the only way to run containers: the sandbox forbids direct container execution.
+
+The service runs as a nested podman (podman-in-podman) and may come with further restrictions.
+
+Its filesystem is isolated from this sandbox, so a bind mount from a path here resolves in the service as an unrelated path or nothing at all. To move data across, use `podman cp` into an existing container, or `podman build`, which sends the build context to the service.
+
+Run state on the service lasts only for this session. Its storage may persist longer across sessions in this workspace, so do not assume an empty store.
+</prompts-lib:private-podman>

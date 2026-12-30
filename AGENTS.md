@@ -173,5 +173,14 @@ The service runs as a nested podman (podman-in-podman) and may come with further
 
 Its filesystem is isolated from this sandbox, so a bind mount from a path here resolves in the service as an unrelated path or nothing at all. To move data across, use `podman cp` into an existing container, or `podman build`, which sends the build context to the service.
 
+Its network context is isolated from this sandbox as well, so no port a container publishes on the service is reachable directly. To connect to one, publish its target port to `0.0.0.0` in the service, then start a bridge in the background:
+
+```bash
+socat TCP-LISTEN:<local-port>,reuseaddr,fork,bind=127.0.0.1 \
+  SYSTEM:'podman run --rm -i --network=host docker.io/alpine/socat STDIO TCP:127.0.0.1:<target-port>'
+```
+
+The local listener then accepts each connection on `127.0.0.1:<local-port>` in this sandbox and relays it through a `--network=host` socat container on the service to `127.0.0.1:<target-port>`.
+
 Run state on the service lasts only for this session. Its storage may persist longer across sessions in this workspace, so do not assume an empty store.
 </prompts-lib:private-podman>
